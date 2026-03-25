@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>do you like Surprisessss?</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            width: 350px;
+        }
+        .hidden { display: none; }
+        
+        button {
+            padding: 15px 25px;
+            margin: 10px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        button:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        
+        .btn-nice { background-color: #ff6b6b; color: white; }
+        .btn-kidding { background-color: #4ecdc4; color: white; }
+        .btn-back { background-color: #f1f3f5; color: #555; font-size: 14px; margin-top: 20px; }
+        
+        h1 { color: #333; }
+        h2 { color: #444; }
+        p { color: #666; line-height: 1.6; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="mainMenu">
+            <h1>It's yourrr Birthday! himaaa🎂</h1>
+            <p>How do you want me to wish u today?</p>
+            <button class="btn-nice" onclick="openWish('nice')">Be Nice ✨</button>
+            <button class="btn-kidding" onclick="openWish('kidding')">Just Kidding 😜</button>
+        </div>
+
+        <div id="niceSection" class="hidden">
+            <h2>i do really loveee youuuu ❇ ❤️</h2>
+            <p>
+              thankss so that you are in my life even if you are not really. i just love you. ♥ 
+              nan jeevakintaa neene ista himaaa nangeee!!!! 🌟 
+            </p>
+            <button class="btn-back" onclick="reset()">Go Back</button>
+        </div>
+
+        <div id="kiddingSection" class="hidden">
+            <h2>Oh, Really? 🤡</h2>
+            <p>
+               really you think you are the best? (litrally u are)
+              do u think i like you???(ofc i do)😉 
+            </p>
+            <button class="btn-back" onclick="reset()">Go Back</button>
+        </div>
+    </div>
+
+    <script>
+        function openWish(type) {
+            // Hide the main menu
+            document.getElementById('mainMenu').classList.add('hidden');
+
+            if (type === 'nice') {
+                // Show Nice Page
+                document.getElementById('niceSection').classList.remove('hidden');
+                
+                // Trigger Confetti Animation
+                confetti({
+                    particleCount: 150,
+                    spread: 70,
+                    origin: { y: 0.6 }
+                });
+            } else {
+                // Show Kidding Page
+                document.getElementById('kiddingSection').classList.remove('hidden');
+            }
+        }
+
+        function reset() {
+            // Go back to the main menu
+            document.getElementById('niceSection').classList.add('hidden');
+            document.getElementById('kiddingSection').classList.add('hidden');
+            document.getElementById('mainMenu').classList.remove('hidden');
+        }
+    </script>
+
+</body>
+</html>
